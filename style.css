@@ -1,0 +1,52 @@
+body {
+    background-color: lightblue;
+    font-family: Arial;
+    color: darkslategray;
+    margin: 40px;
+}
+
+.task-form {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid gray;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#taskInput {
+    padding: 10px;
+    font-size: 16px;
+    flex: 1;
+}
+
+button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.completed {
+    text-decoration: line-through;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    list-style: none;
+}
+
+.task-text {
+    flex: 1;
+}
+
+#taskList {
+    padding: 0;
+}

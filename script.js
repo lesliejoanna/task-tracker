@@ -1,0 +1,135 @@
+const taskInput = document.getElementById("taskInput");
+
+const addTaskButton = document.getElementById("addTaskButton");
+
+const taskList = document.getElementById("taskList");
+
+const taskCount = document.getElementById("taskCount");
+
+const clearCompletedButton = document.getElementById("clearCompletedButton");
+
+let tasks = [];
+const savedTasks = localStorage.getItem("tasks");
+
+if (savedTasks !== null) {
+    tasks = JSON.parse(savedTasks);
+}
+
+tasks.forEach(function(task) {
+    renderTask(task);
+});
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function updateTaskCount() {
+    const remainingTasks = tasks.filter(function(task) {
+        return task.completed === false;
+    });
+
+    if (remainingTasks.length === 1) {
+        taskCount.textContent = `${remainingTasks.length} task remaining`;
+    } else {
+        taskCount.textContent = `${remainingTasks.length} tasks remaining`;
+    }
+    
+}
+
+updateTaskCount();
+
+function renderTask(task) {
+    const newTask = document.createElement("li");
+    newTask.classList.add("task-item");
+
+    const taskTextSpan = document.createElement("span");
+    taskTextSpan.classList.add("task-text");
+    taskTextSpan.textContent = task.text;
+
+    if (task.completed) {
+        taskTextSpan.classList.add("completed");
+    }
+
+    const completeCheckbox = document.createElement("input");
+    completeCheckbox.type = "checkbox";
+    completeCheckbox.checked = task.completed;
+
+
+    completeCheckbox.addEventListener("change", function() {
+            
+        if (completeCheckbox.checked) {
+            task.completed = true;
+            taskTextSpan.classList.add("completed");        
+        } else {
+            task.completed = false;
+            taskTextSpan.classList.remove("completed");
+        }
+
+        saveTasks();
+        updateTaskCount();    
+    });
+        
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", function() {
+        const taskIndex = tasks.indexOf(task);
+        tasks.splice(taskIndex, 1);
+        newTask.remove();
+
+        saveTasks();
+        updateTaskCount();
+    });
+        
+
+    newTask.appendChild(completeCheckbox);
+    newTask.appendChild(taskTextSpan);
+    newTask.appendChild(deleteButton);
+    taskList.appendChild(newTask);
+}
+
+
+function addTask() {
+    const taskText = taskInput.value.trim();
+
+    if (taskText !== "") {
+         
+        taskInput.value = "";
+
+        const task = {
+            text: taskText,
+            completed: false
+        };
+
+        tasks.push(task);
+        saveTasks();
+        renderTask(task);   
+        updateTaskCount();
+    }
+}
+
+addTaskButton.addEventListener("click", function() {
+    addTask();
+});
+
+taskInput.addEventListener("keydown", function(event) {
+   
+    if (event.key === "Enter") {
+        addTask();
+    }
+});
+
+clearCompletedButton.addEventListener("click", function() {
+    tasks = tasks.filter(function(task) {
+        return task.completed === false;
+    });
+
+    saveTasks();
+    taskList.innerHTML = "";
+
+    tasks.forEach(function(task) {
+        renderTask(task);
+    });
+
+    updateTaskCount();
+});
