@@ -8,8 +8,16 @@ const taskCount = document.getElementById("taskCount");
 
 const clearCompletedButton = document.getElementById("clearCompletedButton");
 
+const allFilterButton = document.getElementById("allFilterButton");
+
+const activeFilterButton = document.getElementById("activeFilterButton");
+
+const completedFilterButton = document.getElementById("completedFilterButton");
+
 let tasks = [];
 const savedTasks = localStorage.getItem("tasks");
+
+let currentFilter = "all";
 
 if (savedTasks !== null) {
     tasks = JSON.parse(savedTasks);
@@ -66,7 +74,8 @@ function renderTask(task) {
         }
 
         saveTasks();
-        updateTaskCount();    
+        updateTaskCount();
+        applyCurrentFilter();    
     });
         
     const deleteButton = document.createElement("button");
@@ -103,7 +112,7 @@ function addTask() {
 
         tasks.push(task);
         saveTasks();
-        renderTask(task);   
+        applyCurrentFilter();   
         updateTaskCount();
     }
 }
@@ -125,11 +134,60 @@ clearCompletedButton.addEventListener("click", function() {
     });
 
     saveTasks();
-    taskList.innerHTML = "";
-
-    tasks.forEach(function(task) {
-        renderTask(task);
-    });
+    
+    applyCurrentFilter();
 
     updateTaskCount();
 });
+
+function renderTaskList(tasksToRender) {
+
+    taskList.innerHTML = "";
+
+    tasksToRender.forEach(function(task) {
+        renderTask(task);
+    });
+
+}
+
+activeFilterButton.addEventListener("click", function() {
+    currentFilter = "active";
+
+   applyCurrentFilter();  
+
+});
+
+completedFilterButton.addEventListener("click", function() {
+    currentFilter = "completed";
+
+    applyCurrentFilter();
+
+});
+
+allFilterButton.addEventListener("click", function() {
+    currentFilter = "all";
+    
+    applyCurrentFilter();
+
+});
+
+function applyCurrentFilter() {
+
+    if (currentFilter === "active") {
+        const activeTasks = tasks.filter(function(task) {
+            return task.completed === false;
+        });
+
+        renderTaskList(activeTasks);
+    }
+    else if ( currentFilter === "completed") {
+        const completedTasks = tasks.filter(function(task) {
+            return task.completed === true;
+        });
+
+        renderTaskList(completedTasks);
+    }
+    else {
+        renderTaskList(tasks);
+    }
+}

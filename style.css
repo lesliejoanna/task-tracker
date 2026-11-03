@@ -50,3 +50,9 @@ button {
 #taskList {
     padding: 0;
 }
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
