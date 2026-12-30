@@ -155,6 +155,10 @@ activeFilterButton.addEventListener("click", function() {
 
    applyCurrentFilter();  
 
+   activeFilterButton.classList.add("selected");
+   allFilterButton.classList.remove("selected");
+   completedFilterButton.classList.remove("selected");
+
 });
 
 completedFilterButton.addEventListener("click", function() {
@@ -162,12 +166,20 @@ completedFilterButton.addEventListener("click", function() {
 
     applyCurrentFilter();
 
+    completedFilterButton.classList.add("selected");
+    allFilterButton.classList.remove("selected");
+    activeFilterButton.classList.remove("selected");
+
 });
 
 allFilterButton.addEventListener("click", function() {
     currentFilter = "all";
     
     applyCurrentFilter();
+
+    allFilterButton.classList.add("selected");
+    activeFilterButton.classList.remove("selected");
+    completedFilterButton.classList.remove("selected");
 
 });
 

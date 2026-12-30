@@ -56,3 +56,24 @@ button {
     justify-content: center;
     gap: 10px;
 }
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.selected {
+    background-color: #216e79;
+    color: white;
+}
+
+.filter-button {
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    .task-form {
+        flex-direction: column;
+    }
+}

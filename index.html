@@ -4,8 +4,10 @@
     <head>
         <title>My Task Tracker</title>
         <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
+        <div class ="container">
         <h1>My Task Tracker</h1>
         <p>Stay organized and get things done.</p>
         <div class="task-form">
@@ -17,7 +19,7 @@
         <p id="taskCount">0 tasks remaining</p>
 
         <div class="filter-buttons">
-            <button id="allFilterButton" class="filter-button">All</button>
+            <button id="allFilterButton" class="filter-button selected">All</button>
             <button id="activeFilterButton" class="filter-button">Active</button>
             <button id="completedFilterButton" class="filter-button">Completed</button>
         </div>
@@ -34,6 +36,8 @@
             <li>Celebrate when you're done</li>
         </ol>
         <p>Made by Leslie</p>
+        </div>
+
         <script src="script.js"></script>
     </body>
 </html>
