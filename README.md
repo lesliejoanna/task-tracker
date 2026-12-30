@@ -6,6 +6,10 @@ Task Tracker is a responsive web application designed to help users organize and
 
 I developed this project to strengthen my foundational web development skills in HTML, CSS, and JavaScript while gaining hands-on experience with DOM manipulation, event handling, data persistence, and responsive design.
 
+## Live Demo
+
+[View the Task Tracker application](https://lesliejoanna.github.io/task-tracker/)
+
 ## Features
 
 - Add and delete tasks
